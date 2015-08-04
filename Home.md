@@ -14,7 +14,6 @@ cinatra是C++开源社区–发起的一个开源项目，现在正式发布第�
 3.编译。已经提供vs2013的工程文件和Cmakelist，直接在win和linux平台下编译即可。
 
 # 示例
-`
 #include <cinatra/cinatra.hpp>
 using namespace cinatra;
 int main()
