@@ -14,135 +14,140 @@ cinatra是C++开源社区–发起的一个开源项目，现在正式发布第�
 3.编译。已经提供vs2013的工程文件和Cmakelist，直接在win和linux平台下编译即可。
 
 # 示例
-`#include <cinatra/cinatra.hpp>
-using namespace cinatra;
-int main()
-{
-	SimpleApp app;
-	app.route("/", [](Request&  req , Response& res)
-	{
-		res.end("Hello Cinatra");
-	});
- 
-	app.listen("http").run();
-	
-	return 0;
-}`
+
+    #include <cinatra/cinatra.hpp>
+    using namespace cinatra;
+    int main()
+    {
+    	SimpleApp app;
+    	app.route("/", [](Request&  req , Response& res)
+    	{
+    		res.end("Hello Cinatra");
+    	});
+    	app.listen("http").run();
+    	return 0;
+    }
+
 运行起来之后，在浏览器中输入：127.0.0.1就可以看到返回的” Hello Cinatra”, 用起来是不是很简单，cinatra框架帮你把很多事情都做好了，你只需要关注你的核心业务逻辑即可。让我们继续看一个稍微复杂一点的例子。
 
-`#include <cinatra/cinatra.hpp>
-using namespace cinatra;
-int main()
-{
-	SimpleApp app;
-	app.route("/hello", [](Request&  req , Response& res)
-	{
-	res.end("Hello " + req.query().get_val("name"));	
-        });
-	app.route("/hello/:name/:age", [](Request& req, Response& res, const std::string& a, int b)
-	{
-		res.end("Name: " + a + " Age: " + boost::lexical_cast<std::string>(b));
-	});
- 
-	app.listen("http").run();
-	
-	return 0;
-}`
+    #include <cinatra/cinatra.hpp>
+    using namespace cinatra;
+    int main()
+    {
+    	SimpleApp app;
+    	app.route("/hello", [](Request&  req , Response& res)
+    	{
+    	res.end("Hello " + req.query().get_val("name"));	
+            });
+    	app.route("/hello/:name/:age", [](Request& req, Response& res, const std::string& a, int b)
+    	{
+    		res.end("Name: " + a + " Age: " + boost::lexical_cast<std::string>(b));
+    	});
+     
+    	app.listen("http").run();
+    	
+    	return 0;
+    }
+
 浏览器中输入：127.0.0.1/hello?name=test&age=12，页面将输出” Hello test”。 为了让用户用起来更方便，我们还支持下面这种url请求方式：127.0.0.1/hello/test/12，这个url将会被路由到”/hello/:name/:age”对应的handler：[](Request& req, Response& res, const std::string& a, int b);
 
 Router不仅仅支持lambda表达式还支持类的成员函数，如果你想把handler放到类对象中，你可以这样做。
-`struct MyStruct
-{
-	void hello(Request& req, Response& res)
-	{
-		res.end("Hello " + req.session().get<std::string>("uid") + "!");
-	}
-};
-MyStruct t;
-// 访问/hello
-app.route("/hello", &MyStruct::hello, &t);`
+
+    struct MyStruct
+    {
+    	void hello(Request& req, Response& res)
+    	{
+    		res.end("Hello " + req.session().get<std::string>("uid") + "!");
+    	}
+    };
+    MyStruct t;
+    // 访问/hello
+    app.route("/hello", &MyStruct::hello, &t);
 
 cinatra不仅仅使用简单，还很灵活，它支持AOP，我们可以很方便的将非核心逻辑和核心逻辑分离，比如下面的例子。
 
-`struct CheckLoginAspect
-{
-	void before(Request& req, Response& res)
-	{
-		//如果session没有uid且访问的不是login和test_post页面
-		if (!req.session().exists("uid")&&req.path()!="/login.html"&&
-			req.path() != "/test_post"&&req.path().compare(0, 7, "/public"))
- 		{
- 			// 跳转到登陆页面
- 			res.redirect("/login.html");
- 		}
-	}
- 
-	void after(Request&  req , Response&  res)
-	{
- 
-	}
-};
- 
-#include <cinatra/cinatra.hpp>
-using namespace cinatra;
-int main()
-{
-	Cinatra<CheckLoginAspect> app;
-	app.route("/", [](Request&  req , Response& res)
-	{
-		res.end("Hello Cinatra");
-	});
-	app.listen("http").run();
-	
-	return 0;
-}`
+    struct CheckLoginAspect
+    {
+    	void before(Request& req, Response& res)
+    	{
+    		//如果session没有uid且访问的不是login和test_post页面
+    		if (!req.session().exists("uid")&&req.path()!="/login.html"&&
+    			req.path() != "/test_post"&&req.path().compare(0, 7, "/public"))
+     		{
+     			// 跳转到登陆页面
+     			res.redirect("/login.html");
+     		}
+    	}
+     
+    	void after(Request&  req , Response&  res)
+    	{
+     
+    	}
+    };
+     
+    #include <cinatra/cinatra.hpp>
+    using namespace cinatra;
+    int main()
+    {
+    	Cinatra<CheckLoginAspect> app;
+    	app.route("/", [](Request&  req , Response& res)
+    	{
+    		res.end("Hello Cinatra");
+    	});
+    	app.listen("http").run();
+    	
+    	return 0;
+    }
+
 上面的例子中我们增加了一个检查是否登录的切面，如果用户没登录将会重定向到登录页面。我们还可以自由组合多个切面，cinatra可以很方便地扩展任意多个切面。你可以这样扩展切面。
-`struct CheckLoginAspect
-{
-	void before(Request& req, Response& res)
-	{
-		//如果session没有uid且访问的不是login和test_post页面
-		if (!req.session().exists("uid")&&req.path()!="/login.html"&&
-			req.path() != "/test_post"&&req.path().compare(0, 7, "/public"))
- 		{
- 			// 跳转到登陆页面
- 			res.redirect("/login.html");
- 		}
-	}
- 
-	void after(Request&  req , Response&  res)
-	{
- 
-	}
-};
- 
-struct LogAspect
-{
-	void before(cinatra::Request& req, cinatra::Response& res)
-	{
-		std::cout << "log before" << std::endl;
-	}
- 
-	void after(cinatra::Request& /* req */, cinatra::Response& /* res */)
-	{
-		std::cout << "log after" << std::endl;
-	}
-};
- 
-#include <cinatra/cinatra.hpp>
-using namespace cinatra;
-int main()
-{
-	Cinatra<CheckLoginAspect, LogAspect> app; //扩展了一个记录日志的切面
-	app.route("/", [](Request&  req , Response& res)
-	{
-		res.end("Hello Cinatra");
-	});
- 
-	app.listen("http").run();
- 
-	return 0;
-}`
+
+    struct CheckLoginAspect
+    {
+    	void before(Request& req, Response& res)
+    	{
+    		//如果session没有uid且访问的不是login和test_post页面
+    		if (!req.session().exists("uid")&&req.path()!="/login.html"&&
+    			req.path() != "/test_post"&&req.path().compare(0, 7, "/public"))
+     		{
+     			// 跳转到登陆页面
+     			res.redirect("/login.html");
+     		}
+    	}
+     
+    	void after(Request&  req , Response&  res)
+    	{
+     
+    	}
+    };
+     
+    struct LogAspect
+    {
+    	void before(cinatra::Request& req, cinatra::Response& res)
+    	{
+    		std::cout << "log before" << std::endl;
+    	}
+     
+    	void after(cinatra::Request& /* req */, cinatra::Response& /* res */)
+    	{
+    		std::cout << "log after" << std::endl;
+    	}
+    };
+     
+    #include <cinatra/cinatra.hpp>
+    using namespace cinatra;
+    int main()
+    {
+    	Cinatra<CheckLoginAspect, LogAspect> app; //扩展了一个记录日志的切面
+    	app.route("/", [](Request&  req , Response& res)
+    	{
+    		res.end("Hello Cinatra");
+    	});
+     
+    	app.listen("http").run();
+     
+    	return 0;
+    }
+
 # 性能
 
 用ab工具和另外一个c++ web框架crow做了一下性能对比：
