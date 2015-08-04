@@ -165,11 +165,12 @@ cinatra的设计非常简单，只有几个组件，下面是cinatra的逻辑视
 
 目前支持了http1.0和1.1，支持了session和cookie，后续计划：
 
-https
-html模板
-websocket
-cinatra打造purecpp社区
+1. https
+2. html模板
+3. websocket
+4. cinatra打造purecpp社区
 开发和参与者
+江南，网事如风，SIGSEGV，海盗，福尔摩斯喵。
 
 C++开源社区http://purecpp.org/。
 
