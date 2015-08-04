@@ -183,7 +183,7 @@ cinatra的设计非常简单，只有几个组件，下面是cinatra的逻辑视
 ### 开发和参与者
 qicosmos(江南)，网事如风，SIGSEGV，海盗，福尔摩斯喵。
 
-[C++开源社区http://purecpp.org/](http://purecpp.org/)。
+C++开源社区[http://purecpp.org/](http://purecpp.org/)。
 
 更多的例子请到社区和github上看。
 
