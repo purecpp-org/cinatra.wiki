@@ -3,7 +3,7 @@ cinatra–a sinatra inspired modern c++ web framework
 
 # cinatra是什么？
 
-cinatra是C++开源社区–purecpp发起的一个开源项目，现在正式发布第一个版本cinatra0.9.0，cinatra是一个现代C++写的web framework，它的目的是给用户提供一个易用、灵活和高性能的web框架，让用户能完全专注于核心逻辑而无需关注http细节。它的灵感来源于sinatra，但又有自己的特色。
+cinatra是C++开源社区–发起的一个开源项目，现在正式发布第一个版本cinatra0.9.0，cinatra是一个现代C++写的web framework，它的目的是给用户提供一个易用、灵活和高性能的web框架，让用户能完全专注于核心逻辑而无需关注http细节。它的灵感来源于sinatra，但又有自己的特色。
 
 # 如何使用
 
@@ -14,7 +14,7 @@ cinatra是C++开源社区–purecpp发起的一个开源项目，现在正式发
 3.编译。已经提供vs2013的工程文件和Cmakelist，直接在win和linux平台下编译即可。
 
 # 示例
-#include <cinatra/cinatra.hpp>
+`#include <cinatra/cinatra.hpp>
 using namespace cinatra;
 int main()
 {
@@ -27,9 +27,9 @@ int main()
 	app.listen("http").run();
 	
 	return 0;
-}
+}`
 运行起来之后，在浏览器中输入：127.0.0.1就可以看到返回的” Hello Cinatra”, 用起来是不是很简单，cinatra框架帮你把很多事情都做好了，你只需要关注你的核心业务逻辑即可。让我们继续看一个稍微复杂一点的例子。
-#include <cinatra/cinatra.hpp>
+`#include <cinatra/cinatra.hpp>
 using namespace cinatra;
 int main()
 {
@@ -46,11 +46,11 @@ int main()
 	app.listen("http").run();
 	
 	return 0;
-}
+}`
 浏览器中输入：127.0.0.1/hello?name=test&age=12，页面将输出” Hello test”。 为了让用户用起来更方便，我们还支持下面这种url请求方式：127.0.0.1/hello/test/12，这个url将会被路由到”/hello/:name/:age”对应的handler：[](Request& req, Response& res, const std::string& a, int b);
 
 Router不仅仅支持lambda表达式还支持类的成员函数，如果你想把handler放到类对象中，你可以这样做。
-struct MyStruct
+`struct MyStruct
 {
 	void hello(Request& req, Response& res)
 	{
@@ -59,9 +59,9 @@ struct MyStruct
 };
 MyStruct t;
 // 访问/hello
-app.route("/hello", &MyStruct::hello, &t);
+app.route("/hello", &MyStruct::hello, &t);`
 cinatra不仅仅使用简单，还很灵活，它支持AOP，我们可以很方便的将非核心逻辑和核心逻辑分离，比如下面的例子。
-struct CheckLoginAspect
+`struct CheckLoginAspect
 {
 	void before(Request& req, Response& res)
 	{
@@ -92,9 +92,9 @@ int main()
 	app.listen("http").run();
 	
 	return 0;
-}
+}`
 上面的例子中我们增加了一个检查是否登录的切面，如果用户没登录将会重定向到登录页面。我们还可以自由组合多个切面，cinatra可以很方便地扩展任意多个切面。你可以这样扩展切面。
-struct CheckLoginAspect
+`struct CheckLoginAspect
 {
 	void before(Request& req, Response& res)
 	{
@@ -139,7 +139,7 @@ int main()
 	app.listen("http").run();
  
 	return 0;
-}
+}`
 # 性能
 
 用ab工具和另外一个c++ web框架crow做了一下性能对比：
