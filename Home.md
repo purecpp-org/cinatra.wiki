@@ -1,7 +1,7 @@
 Welcome to the cinatra wiki!
 cinatra–a sinatra inspired modern c++ web framework
 
-cinatra是什么？
+# cinatra是什么？
 
 cinatra是C++开源社区–purecpp发起的一个开源项目，现在正式发布第一个版本cinatra0.9.0，cinatra是一个现代C++写的web framework，它的目的是给用户提供一个易用、灵活和高性能的web框架，让用户能完全专注于核心逻辑而无需关注http细节。它的灵感来源于sinatra，但又有自己的特色。
 
@@ -13,7 +13,7 @@ cinatra是C++开源社区–purecpp发起的一个开源项目，现在正式发
 
 3.编译。已经提供vs2013的工程文件和Cmakelist，直接在win和linux平台下编译即可。
 
-示例
+# 示例
 #include <cinatra/cinatra.hpp>
 using namespace cinatra;
 int main()
@@ -161,7 +161,7 @@ cinatra的设计非常简单，只有几个组件，下面是cinatra的逻辑视
 
 用户仅用cinatra即可，其它的事情框架已经帮用户做好了，用户只用关注核心逻辑即可，这些核心逻辑都在handler中处理，而这些handler完全由用户自定义和扩展。
 
-roadmap
+# roadmap
 
 目前支持了http1.0和1.1，支持了session和cookie，后续计划：
 
