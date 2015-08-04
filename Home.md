@@ -50,7 +50,7 @@ cinatra是C++开源社区–发起的一个开源项目，现在正式发布第�
     }
 
 浏览器中输入：127.0.0.1/hello?name=test&age=12，页面将输出” Hello test”。 
->**提示：**为了让用户用起来更方便，我们还支持下面这种url请求方式：127.0.0.1/hello/test/12，这个url将会被路由到”/hello/:name/:age”对应的handler：[](Request& req, Response& res, const std::string& a, int b)。
+>**提示：**为了让用户用起来更方便，我们还支持下面这种url请求方式：127.0.0.1/hello/test/12，这个url将会被路由到”/hello/:name/:age”对应的`handler：[](Request& req, Response& res, const std::string& a, int b);`。
 
 Router不仅仅支持lambda表达式还支持类的成员函数，如果你想把handler放到类对象中，你可以这样做。
 
