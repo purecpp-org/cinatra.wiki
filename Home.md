@@ -37,8 +37,8 @@ cinatra是C++开源社区–发起的一个开源项目，现在正式发布第�
     	SimpleApp app;
     	app.route("/hello", [](Request&  req , Response& res)
     	{
-    	res.end("Hello " + req.query().get_val("name"));	
-            });
+    	        res.end("Hello " + req.query().get_val("name"));	
+        });
     	app.route("/hello/:name/:age", [](Request& req, Response& res, const std::string& a, int b)
     	{
     		res.end("Name: " + a + " Age: " + boost::lexical_cast<std::string>(b));
