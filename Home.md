@@ -49,7 +49,8 @@ cinatra是C++开源社区–发起的一个开源项目，现在正式发布第�
     	return 0;
     }
 
-浏览器中输入：127.0.0.1/hello?name=test&age=12，页面将输出” Hello test”。 为了让用户用起来更方便，我们还支持下面这种url请求方式：127.0.0.1/hello/test/12，这个url将会被路由到”/hello/:name/:age”对应的handler：[](Request& req, Response& res, const std::string& a, int b);
+浏览器中输入：127.0.0.1/hello?name=test&age=12，页面将输出” Hello test”。 
+>**提示：**为了让用户用起来更方便，我们还支持下面这种url请求方式：127.0.0.1/hello/test/12，这个url将会被路由到”/hello/:name/:age”对应的handler：[](Request& req, Response& res, const std::string& a, int b);
 
 Router不仅仅支持lambda表达式还支持类的成员函数，如果你想把handler放到类对象中，你可以这样做。
 
@@ -161,7 +162,7 @@ cinatra：
 
 可以看到cinatra比crow的性能略高。现在第一个版本还没有专门去做优化，主要是完成了基本功能，后续会持续优化的，也欢迎大家帮忙做进一步的性能测试。
 
-# cinatra的设计
+cinatra的设计
 
 cinatra的设计非常简单，只有几个组件，下面是cinatra的逻辑视图。
 
@@ -171,12 +172,13 @@ cinatra的设计非常简单，只有几个组件，下面是cinatra的逻辑视
 
 # roadmap
 
-目前支持了http1.0和1.1，支持了session和cookie，后续计划：
+目前支持了http1.0和1.1，支持了session和cookie。
 
-1. https
-2. html模板
-3. websocket
-4. cinatra打造purecpp社区
+**后续计划：**
+>1. https
+>2. html模板
+>3. websocket
+>4. cinatra打造purecpp社区
 
 ### 开发和参与者
 qicosmos(江南)，网事如风，SIGSEGV，海盗，福尔摩斯喵。
