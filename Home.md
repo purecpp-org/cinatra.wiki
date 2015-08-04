@@ -14,6 +14,7 @@ cinatra是C++开源社区–发起的一个开源项目，现在正式发布第�
 3.编译。已经提供vs2013的工程文件和Cmakelist，直接在win和linux平台下编译即可。
 
 # 示例
+`
 #include <cinatra/cinatra.hpp>
 using namespace cinatra;
 int main()
@@ -64,7 +65,9 @@ Router不仅仅支持lambda表达式还支持类的成员函数，如果你想�
 MyStruct t;
 // 访问/hello
 app.route("/hello", &MyStruct::hello, &t);`
+
 cinatra不仅仅使用简单，还很灵活，它支持AOP，我们可以很方便的将非核心逻辑和核心逻辑分离，比如下面的例子。
+
 `struct CheckLoginAspect
 {
 	void before(Request& req, Response& res)
