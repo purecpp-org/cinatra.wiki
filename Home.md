@@ -171,7 +171,7 @@ websocket
 cinatra打造purecpp社区
 开发和参与者
 
-C++开源社区：http://purecpp.org/，江南，网事如风，SIGSEGV，海盗，福尔摩斯喵。
+C++开源社区http://purecpp.org/。
 
 更多的例子请到社区和github上看。
 
