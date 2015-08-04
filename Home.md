@@ -7,11 +7,11 @@ cinatra是C++开源社区–发起的一个开源项目，现在正式发布第�
 
 # 如何使用
 
-1.从github上下载源码。
+> -从github上下载源码。
 
-2.安装boost，因为框架用到asio和coroutine，需要1.57及以上的版本。
+> -安装boost，因为框架用到asio和coroutine，需要1.57及以上的版本。
 
-3.编译。已经提供vs2013的工程文件和Cmakelist，直接在win和linux平台下编译即可。
+> -编译。已经提供vs2013的工程文件和Cmakelist，直接在win和linux平台下编译即可。
 
 # 示例
 
