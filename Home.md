@@ -171,7 +171,7 @@ cinatra的设计非常简单，只有几个组件，下面是cinatra的逻辑视
 4. cinatra打造purecpp社区
 
 ### 开发和参与者
-江南，网事如风，SIGSEGV，海盗，福尔摩斯喵。
+qicosmos(江南)，网事如风，SIGSEGV，海盗，福尔摩斯喵。
 
 C++开源社区http://purecpp.org/。
 
