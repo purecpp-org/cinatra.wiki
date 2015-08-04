@@ -27,7 +27,8 @@ int main()
 	app.listen("http").run();
 	
 	return 0;
-}`
+}
+`
 运行起来之后，在浏览器中输入：127.0.0.1就可以看到返回的” Hello Cinatra”, 用起来是不是很简单，cinatra框架帮你把很多事情都做好了，你只需要关注你的核心业务逻辑即可。让我们继续看一个稍微复杂一点的例子。
 `#include <cinatra/cinatra.hpp>
 using namespace cinatra;
