@@ -14,7 +14,8 @@ cinatra是C++开源社区–发起的一个开源项目，现在正式发布第�
 3.编译。已经提供vs2013的工程文件和Cmakelist，直接在win和linux平台下编译即可。
 
 # 示例
-`#include <cinatra/cinatra.hpp>
+`
+#include <cinatra/cinatra.hpp>
 using namespace cinatra;
 int main()
 {
@@ -30,7 +31,9 @@ int main()
 }
 `
 运行起来之后，在浏览器中输入：127.0.0.1就可以看到返回的” Hello Cinatra”, 用起来是不是很简单，cinatra框架帮你把很多事情都做好了，你只需要关注你的核心业务逻辑即可。让我们继续看一个稍微复杂一点的例子。
-`#include <cinatra/cinatra.hpp>
+
+`
+#include <cinatra/cinatra.hpp>
 using namespace cinatra;
 int main()
 {
@@ -47,7 +50,8 @@ int main()
 	app.listen("http").run();
 	
 	return 0;
-}`
+}
+`
 浏览器中输入：127.0.0.1/hello?name=test&age=12，页面将输出” Hello test”。 为了让用户用起来更方便，我们还支持下面这种url请求方式：127.0.0.1/hello/test/12，这个url将会被路由到”/hello/:name/:age”对应的handler：[](Request& req, Response& res, const std::string& a, int b);
 
 Router不仅仅支持lambda表达式还支持类的成员函数，如果你想把handler放到类对象中，你可以这样做。
