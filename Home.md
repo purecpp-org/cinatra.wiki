@@ -5,13 +5,13 @@ cinatra–a sinatra inspired modern c++ web framework
 
 cinatra是C++开源社区–发起的一个开源项目，现在正式发布第一个版本cinatra0.9.0，cinatra是一个现代C++写的web framework，它的目的是给用户提供一个易用、灵活和高性能的web框架，让用户能完全专注于核心逻辑而无需关注http细节。它的灵感来源于sinatra，但又有自己的特色。
 
-# 如何使用
+>**如何使用**
 
-> -从github上下载源码。
+>- 从github上下载源码。
 
-> -安装boost，因为框架用到asio和coroutine，需要1.57及以上的版本。
+>- 安装boost，因为框架用到asio和coroutine，需要1.57及以上的版本。
 
-> -编译。已经提供vs2013的工程文件和Cmakelist，直接在win和linux平台下编译即可。
+>- 编译。已经提供vs2013的工程文件和Cmakelist，直接在win和linux平台下编译即可。
 
 # 示例
 
