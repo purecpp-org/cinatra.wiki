@@ -49,10 +49,10 @@ When the code is running , just type 127.0.0.1 in your browser , you will see "H
     	return 0;
     }
 
-浏览器中输入：127.0.0.1/hello?name=test&age=12，页面将输出” Hello test”。 
->**提示：**为了让用户用起来更方便，我们还支持下面这种url请求方式：127.0.0.1/hello/test/12，这个url将会被路由到”/hello/:name/:age”对应的`handler：[](Request& req, Response& res, const std::string& a, int b);`。
+Type 127.0.0.1/hello?name=test&age=12 in your browser , You will see "Hello test" on the page
+>**P.S.**For users' convenience ，We also support the following request method：127.0.0.1/hello/test/12，this URL will be route to the handler correspond to '/hello/:name/:age [](Request& req, Response& res, const std::string& a, int b);`。
 
-Router不仅仅支持lambda表达式还支持类的成员函数，如果你想把handler放到类对象中，你可以这样做。
+Router not only supports lambda expressions but also support member functions of a certain class. If you want to put handler into an object you can just follow these instructions below
 
     struct MyStruct
     {
@@ -62,20 +62,19 @@ Router不仅仅支持lambda表达式还支持类的成员函数，如果你想�
     	}
     };
     MyStruct t;
-    // 访问/hello
+    // Visit/hello
     app.route("/hello", &MyStruct::hello, &t);
 
-cinatra不仅仅使用简单，还很灵活，它支持AOP，我们可以很方便的将非核心逻辑和核心逻辑分离，比如下面的例子。
-
+Cinatra is both easy-to-use and flexible, and it supports AOP , users can easily deal with core logic and non-core logic separately . See the following example. 
     struct CheckLoginAspect
     {
     	void before(Request& req, Response& res)
     	{
-    		//如果session没有uid且访问的不是login和test_post页面
+                //If uid doesn't exist in seesion and not visiting login or test_post page
     		if (!req.session().exists("uid")&&req.path()!="/login.html"&&
     			req.path() != "/test_post"&&req.path().compare(0, 7, "/public"))
      		{
-     			// 跳转到登陆页面
+     			// navigate to login page
      			res.redirect("/login.html");
      		}
     	}
