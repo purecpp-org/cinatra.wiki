@@ -50,7 +50,7 @@ When the code is running , just type 127.0.0.1 in your browser , you will see "H
     }
 
 Type 127.0.0.1/hello?name=test&age=12 in your browser , You will see "Hello test" on the page
->**P.S.**For users' convenience ，We also support the following request method：127.0.0.1/hello/test/12，this URL will be route to the handler correspond to '/hello/:name/:age [](Request& req, Response& res, const std::string& a, int b);`。
+>**P.S.**For users' convenience ，We also support the following request method：127.0.0.1/hello/test/12，this URL will be route to the handler correspond to '/hello/:name/:age' `[](Request& req, Response& res, const std::string& a, int b);`。
 
 Router not only supports lambda expressions but also support member functions of a certain class. If you want to put handler into an object you can just follow these instructions below
 
