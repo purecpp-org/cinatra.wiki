@@ -66,6 +66,7 @@ Router not only supports lambda expressions but also support member functions of
     app.route("/hello", &MyStruct::hello, &t);
 
 Cinatra is both easy-to-use and flexible, and it supports AOP , users can easily deal with core logic and non-core logic separately . See the following example. 
+```
     struct CheckLoginAspect
     {
     	void before(Request& req, Response& res)
@@ -98,7 +99,7 @@ Cinatra is both easy-to-use and flexible, and it supports AOP , users can easily
     	
     	return 0;
     }
-
+```
 上面的例子中我们增加了一个检查是否登录的切面，如果用户没登录将会重定向到登录页面。我们还可以自由组合多个切面，cinatra可以很方便地扩展任意多个切面。你可以这样扩展切面。
 
     struct CheckLoginAspect
