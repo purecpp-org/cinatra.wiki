@@ -9,7 +9,7 @@ Cinatra is a opensource project created by Purecpp community, Now we release the
 
 >- Download the code from github ` git clone https://github.com/topcpporg/cinatra.git `
 
->- Install boost library，因为框架用到asio和coroutine，需要1.57及以上的版本。
+>- Install boost library，Cinatra uses asio and coroutine both needed 1.57 or higher version
 
 >- Compile it! Both Cmakelist and Visual Studio 2013 Project file is given, you can directly compile it from source on either Linux or Windows platform
 
@@ -100,17 +100,19 @@ Cinatra is both easy-to-use and flexible, and it supports AOP , users can easily
     	return 0;
     }
 ```
-上面的例子中我们增加了一个检查是否登录的切面，如果用户没登录将会重定向到登录页面。我们还可以自由组合多个切面，cinatra可以很方便地扩展任意多个切面。你可以这样扩展切面。
+
+We add a check-login section in the previous example,if user doesn't login, he will be redirect to login page.
+We can also combine multiple sections as you like, Cintra is easy to develop with arbitrary numbers of sections. For example , you can set your sections like this
 
     struct CheckLoginAspect
     {
     	void before(Request& req, Response& res)
     	{
-    		//如果session没有uid且访问的不是login和test_post页面
+    		//No session uid and not requiring /login.html
     		if (!req.session().exists("uid")&&req.path()!="/login.html"&&
     			req.path() != "/test_post"&&req.path().compare(0, 7, "/public"))
      		{
-     			// 跳转到登陆页面
+     			// Redirect to login page
      			res.redirect("/login.html");
      		}
     	}
@@ -138,7 +140,7 @@ Cinatra is both easy-to-use and flexible, and it supports AOP , users can easily
     using namespace cinatra;
     int main()
     {
-    	Cinatra<CheckLoginAspect, LogAspect> app; //扩展了一个记录日志的切面
+    	Cinatra<CheckLoginAspect, LogAspect> app; //expand a logging section
     	app.route("/", [](Request&  req , Response& res)
     	{
     		res.end("Hello Cinatra");
@@ -149,10 +151,9 @@ Cinatra is both easy-to-use and flexible, and it supports AOP , users can easily
     	return 0;
     }
 
-# 性能
+# Performance
 
-用ab工具和另外一个c++ web框架crow做了一下性能对比：
-
+ use ab to compare the Cintra with another web Framework Crow:
 crow:
 
 ![](http://purecpp.org/wp-content/uploads/2015/07/crow-test_%E7%9C%8B%E5%9B%BE%E7%8E%8B.jpg)
@@ -160,30 +161,33 @@ crow:
 cinatra：
 ![](http://purecpp.org/wp-content/uploads/2015/07/cinatra-test_%E7%9C%8B%E5%9B%BE%E7%8E%8B.jpg)
 
-可以看到cinatra比crow的性能略高。现在第一个版本还没有专门去做优化，主要是完成了基本功能，后续会持续优化的，也欢迎大家帮忙做进一步的性能测试。
+As the result, Cintra perform a little better than crow, and our first release version is not well-optimized yet. Later we'll optimize it and get a better performance.Also,you are welcomed to do some tests for us~!
 
-cinatra的设计
 
-cinatra的设计非常简单，只有几个组件，下面是cinatra的逻辑视图。
+The Design of Cinatra
+
+
+Cinatra only contains a few modules,Below is the UML view of Cinatra
 
 ![](http://purecpp.org/wp-content/uploads/2015/07/%E5%9B%BE%E7%89%871.png)
 
-用户仅用cinatra即可，其它的事情框架已经帮用户做好了，用户只用关注核心逻辑即可，这些核心逻辑都在handler中处理，而这些handler完全由用户自定义和扩展。
+
+Users only need to use cinatra module, other complicated things are done by the framework automatically,you just need to focus on the core logic,which is processed in handler. And Handler is easy to customize and expand
 
 # roadmap
 
-目前支持了http1.0和1.1，支持了session和cookie。
+Now supports http1.0 and http1.1, session and cookie are supported
 
-**后续计划：**
+**TODO list**
 >1. https
->2. html模板
+>2. html template
 >3. websocket
->4. cinatra打造purecpp社区
+>4. Power purecpp with cinatra
 
-C++开源社区[http://purecpp.org/](http://purecpp.org/)。
+C++Open Source Commuinty [http://purecpp.org/](http://purecpp.org/)。
 
-更多的例子请到社区和github上看。
+For more details and samples on Cinatra , Please refer to github
 
-如果你发现了问题请及时到社区反馈给我们，也欢迎提出宝贵意见。希望更多的人能参与进来。
+For bugs issue, please report them  in our community.And please give us advice to improve Cinatra. And Welcome your participate!
 
-如果你觉得cinatra不错，请不要吝惜给一个star^_^。
+If you like cinatra . Please star it ^_^
